@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Exam Content</title>
+</head>
+<body>
+
+  <h1>JavaScript Fundamentals</h1>
+
+  <h2>Introduction</h2>
+  <p>JavaScript (JS) is a high-level, interpreted programming language primarily used to make web pages interactive and dynamic. It runs directly in the web browser, enabling features like animations, form validations, and dynamic content updates without page reloads.</p>
+
+  <h2>Key Features</h2>
+  <ul>
+    <li><strong>Client-Side Execution:</strong> Runs in the user's browser (e.g., Chrome, Edge, Firefox), eliminating the need for a server for basic operations.</li>
+    <li><strong>Dynamic Typing:</strong> Variable types do not need to be explicitly declared. JavaScript infers the type at runtime.</li>
+    <li><strong>Interpreted Language:</strong> Executes code line by line without prior compilation.</li>
+    <li><strong>Cross-Platform:</strong> Compatible with all major browsers and operating systems.</li>
+    <li><strong>Lightweight and Fast:</strong> Designed for quick execution in web environments.</li>
+    <li><strong>Object-Oriented:</strong> Uses objects to represent data and behavior.</li>
+    <li><strong>Event-Driven:</strong> Responds to user actions such as clicks, typing, and scrolling.</li>
+  </ul>
+
+  <h2>Examples</h2>
+
+  <h3>Dynamic Typing</h3>
+  <pre>
+    <code>
+      let x = 10;    // x is a number
+      x = "Hello";   // x is now a string
+    </code>
+  </pre>
+  <p>In JavaScript, a variable's type can change during runtime. Here, <code>x</code> is initially a number and then becomes a string.</p>
+
+  <h3>Object-Oriented Programming</h3>
+  <pre>
+    <code>
+      let person = { name: "John", age: 25 };
+    </code>
+  </pre>
+  <p>JavaScript uses objects to represent data. The <code>person</code> object has properties like <code>name</code> and <code>age</code>.</p>
+
+  <h3>Event-Driven Programming</h3>
+  <pre>
+    <code>
+      button.onclick = function() { alert("Button clicked!"); };
+    </code>
+  </pre>
+  <p>This code demonstrates how JavaScript responds to user events. When a button is clicked, an alert message is displayed.</p>
+
+  <h2>JavaScript Placement</h2>
+
+  <h3>1. In the <head> Section</h3>
+  <p>Placing JavaScript in the <code><head></code> section ensures the script loads before the webpage content. This is typically used for functions that are called later in the <code><body></code>.</p>
+  <pre>
+    <code>
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>JavaScript in Head</title>
+        <script>
+          function showMessage() {
+            alert("Hello! This message comes from the Head section.");
+          }
+        </script>
+      </head>
+      <body>
+        <h2>Click the button below:</h2>
+        <button onclick="showMessage()">Click Me</button>
+      </body>
+      </html>
+    </code>
+  </pre>
+  <p><strong>Explanation:</strong> The <code>showMessage()</code> function is defined in the <code><head></code> and is called when the button is clicked.</p>
+
+  <h3>2. In the <body> Section</h3>
+  <p>Placing JavaScript in the <code><body></code> section executes the script as soon as the browser reads it. This is often used to manipulate or display page content immediately.</p>
+  <pre>
+    <code>
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>JavaScript in Body</title>
+      </head>
+      <body>
+        <h2>JavaScript in the Body Section</h2>
+        <script>
+          document.write("Hello! This message is written by JavaScript inside the Body.");
+        </script>
+      </body>
+      </html>
+    </code>
+  </pre>
+  <p><strong>Explanation:</strong> The <code>document.write()</code> function executes while the page is loading, writing text directly into the HTML document.</p>
+
+  <h3>Best Practice</h3>
+  <p>For scripts that interact with HTML elements, its best to place them at the end of the <code><body></code> to ensure all elements are fully loaded before the script runs.</p>
+  <pre>
+    <code>
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Best Practice Example</title>
+      </head>
+      <body>
+        <h2 id="text">Welcome!</h2>
+        <button onclick="get()">submit</button>
+        <script>
+          function get(){
+            document.getElementById("text").style.color = "blue";
+          }
+          
+        </script>
+      </body>
+      </html>
+    </code>
+  </pre>
+  <p><strong>Explanation:</strong> This example demonstrates changing the color of the text using JavaScript. The script is placed at the end of the <code><body></code> to ensure the <code>h2</code> element is loaded before the script tries to access it.</p>
+
+</body>
+</html>

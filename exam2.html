@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive JavaScript Exam Content</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h1, h2, h3 {
+      color: #333;
+    }
+    pre {
+      background-color: #f4f4f4;
+      padding: 10px;
+      border: 1px solid #ddd;
+      overflow: auto;
+    }
+    .output {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      background-color: #e9e9e9;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Interactive JavaScript Exam</h1>
+
+  <h2>Variables and Operators</h2>
+  <p>Explore variables and operators with live examples. Change the values and see the results!</p>
+
+  <h3>Example: Variables and Operators</h3>
+  <label for="variableA">Variable a:</label>
+  <input type="number" id="variableA" value="10"><br><br>
+  <label for="variableB">Variable b:</label>
+  <input type="number" id="variableB" value="5"><br><br>
+  <button onclick="runVariablesAndOperators()">Calculate</button>
+  <div id="variablesAndOperatorsOutput" class="output"></div>
+
+  <h2>Control Statements</h2>
+  <p>Learn about control statements with interactive examples. Select a day and see the result!</p>
+
+  <h3>Example: switch Statement</h3>
+  <label for="daySelect">Select a day:</label>
+  <select id="daySelect" onchange="runSwitchStatement()">
+    <option value="1">Monday</option>
+    <option value="2">Tuesday</option>
+    <option value="3" selected>Wednesday</option>
+    <option value="4">Thursday</option>
+    <option value="5">Friday</option>
+    <option value="6">Saturday</option>
+    <option value="7">Sunday</option>
+  </select>
+  <div id="switchOutput" class="output"></div>
+
+  <h2>Looping Statements</h2>
+  <p>Discover looping statements with interactive examples. Click the button to see the loop output!</p>
+
+  <h3>Example: for Loop</h3>
+  <button onclick="runForLoop()">Run Loop</button>
+  <div id="forLoopOutput" class="output"></div>
+
+  <h2>Event Listeners</h2>
+  <p>Event listeners allow you to execute code when specific events occur. Click the area below!</p>
+
+  <h3>Example: Click Event Listener</h3>
+  <div id="eventListenerOutput" class="output" onclick="runEventListener()" style="cursor: pointer;">Click here!</div>
+
+  <script>
+    function runVariablesAndOperators() {
+      let a = parseInt(document.getElementById("variableA").value);
+      let b = parseInt(document.getElementById("variableB").value);
+      const name = "Lalit";
+
+      let addition = a + b;
+      let subtraction = a - b;
+      let multiplication = a * b;
+      let division = a / b;
+      let remainder = a % b;
+
+      let output = "Addition: " + addition + "<br>" +
+                   "Subtraction: " + subtraction + "<br>" +
+                   "Multiplication: " + multiplication + "<br>" +
+                   "Division: " + division + "<br>" +
+                   "Remainder: " + remainder + "<br>" +
+                   "Name: " + name;
+
+      document.getElementById("variablesAndOperatorsOutput").innerHTML = output;
+    }
+
+    function runSwitchStatement() {
+      let day = document.getElementById("daySelect").value;
+      let dayName;
+
+      switch (parseInt(day)) {
+        case 1:
+          dayName = "Monday";
+          break;
+        case 2:
+          dayName = "Tuesday";
+          break;
+        case 3:
+          dayName = "Wednesday";
+          break;
+        case 4:
+          dayName = "Thursday";
+          break;
+        case 5:
+          dayName = "Friday";
+          break;
+        case 6:
+          dayName = "Saturday";
+          break;
+        case 7:
+          dayName = "Sunday";
+          break;
+        default:
+          dayName = "Invalid Day";
+      }
+
+      document.getElementById("switchOutput").innerHTML = "You selected: " + dayName;
+    }
+
+    function runForLoop() {
+      let output = "";
+
+      for (let k = 1; k <= 5; k++) {
+        output += "Iteration: " + k + "<br>";
+      }
+
+      document.getElementById("forLoopOutput").innerHTML = output;
+    }
+
+    function runEventListener() {
+      let outputDiv = document.getElementById("eventListenerOutput");
+      outputDiv.style.backgroundColor = "lightblue";
+      setTimeout(function() {
+        outputDiv.style.backgroundColor = "#e9e9e9";
+      }, 500);
+    }
+  </script>
+
+</body>
+</html>

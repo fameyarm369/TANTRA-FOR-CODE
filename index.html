@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe & Calculator</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px;
+        }
+        .calculator {
+            width: 300px;
+            border: 1px solid #ddd;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        .calculator input[type="text"] {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px;
+            font-size: 20px;
+        }
+        .calculator button {
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            margin: 5px;
+        }
+        .tic-tac-toe {
+            width: 300px;
+            border: 1px solid #ddd;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+        }
+        .tic-tac-toe button {
+            width: 80px;
+            height: 80px;
+            font-size: 40px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tic-Tac-Toe & Calculator</h1>
+        <button id="toggle">Switch to Calculator</button>
+        <div id="calculator" class="calculator">
+            <input type="text" id="result" readonly>
+            <button onclick="calculate('+')">+</button>
+            <button onclick="calculate('-')">-</button>
+            <button onclick="calculate('*')">*</button>
+            <button onclick="calculate('/')">/</button>
+            <button onclick="calculate('9')">9</button>
+            <button onclick="calculate('8')">8</button>
+            <button onclick="calculate('7')">7</button>
+            <button onclick="calculate('6')">6</button>
+            <button onclick="calculate('5')">5</button>
+            <button onclick="calculate('4')">4</button>
+            <button onclick="calculate('3')">3</button>
+            <button onclick="calculate('2')">2</button>
+            <button onclick="calculate('1')">1</button>
+            <button onclick="calculate('0')">0</button>
+            <button onclick="calculate('.')">.</button>
+            <button onclick="calculate('=')">=</button>
+            <button onclick="calculate('C')">C</button>
+        </div>
+        <div id="tic-tac-toe" class="tic-tac-toe" style="display: none;">
+            <button id="1" onclick="ticTacToe(this)"> </button>
+            <button id="2" onclick="ticTacToe(this)"> </button>
+            <button id="3" onclick="ticTacToe(this)"> </button>
+            <button id="4" onclick="ticTacToe(this)"> </button>
+            <button id="5" onclick="ticTacToe(this)"> </button>
+            <button id="6" onclick="ticTacToe(this)"> </button>
+            <button id="7" onclick="ticTacToe(this)"> </button>
+            <button id="8" onclick="ticTacToe(this)"> </button>
+            <button id="9" onclick="ticTacToe(this)"> </button>
+        </div>
+    <p id="output">hiii</p>
+    </div>
+    <script>
+        let currentDisplay = '';
+        let calculatorVisible = true;
+        function calculate(value) {
+            switch (value) {
+                case '=':
+                    try {
+                        currentDisplay = eval(currentDisplay);
+                    } catch (error) {
+                        currentDisplay = 'Error';
+                    }
+                    document.getElementById('result').value = currentDisplay;
+                    break;
+                case 'C':
+                    currentDisplay = '';
+                    document.getElementById('result').value = currentDisplay;
+                    break;
+                default:
+                    currentDisplay += value;
+                    document.getElementById('result').value = currentDisplay;
+            }
+        }
+        document.getElementById('toggle').addEventListener('click', function() {
+            if (calculatorVisible) {
+                document.getElementById('calculator').style.display = 'none';
+                document.getElementById('tic-tac-toe').style.display = 'block';
+                document.getElementById('toggle').textContent = 'Switch to Calculator';
+                calculatorVisible = false;
+            } else {
+                document.getElementById('calculator').style.display = 'block';
+                document.getElementById('tic-tac-toe').style.display = 'none';
+                document.getElementById('toggle').textContent = 'Switch to Tic-Tac-Toe';
+                calculatorVisible = true;
+            }
+        });
+        let currentPlayer = 'X';
+        let gameBoard = ['', '', '', '', '', '', '', '', ''];
+        let gameActive = true;
+        function ticTacToe(clickedButton) {
+            const buttonId = clickedButton.id;
+            const buttonIndex = buttonId - 1;
+            if (gameBoard[buttonIndex] !== '' || !gameActive) {
+                return;
+            }
+            gameBoard[buttonIndex] = currentPlayer;
+            clickedButton.textContent = currentPlayer;
+            checkWin();
+            checkDraw();
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+        }
+        function checkWin() {
+            const winPatterns = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8],
+                [0, 3, 6], [1, 4, 7], [2, 5, 8],
+                [0, 4, 8], [2, 4, 6]
+            ];
+            for (let pattern of winPatterns) {
+                const [a, b, c] = pattern;
+                if (gameBoard[a] && gameBoard[a] === gameBoard[b] && gameBoard[a] === gameBoard[c]) {
+                    alert('Player ' + currentPlayer + ' wins!');
+                    gameActive = false;
+                    return;
+                }
+            }
+        }
+        function checkDraw() {
+            if (!gameBoard.includes('')) {
+                alert('Draw!');
+                gameActive = false;
+            }
+        }
+    </script>
+<script src="script.js"></script>
+</body>
+</html>

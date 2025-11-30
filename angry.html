@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angry Page</title>
+</head>
+<body>
+    <h1>Choose your anger level:</h1>
+    <form id="angerForm">
+        <select id="angerLevel">
+            <option value="mild">Mild</option>
+            <option value="moderate">Moderate</option>
+            <option value="severe">Severe</option>
+        </select>
+        <button type="button" onclick="displayMessage()">Express Anger</button>
+    </form>
+    <div id="messageArea"></div>
+    <script>
+        function displayMessage() {
+            let angerLevel = document.getElementById("angerLevel").value;
+            let message = "";
+            let repetitions = 0;
+            switch (angerLevel) {
+                case "mild":
+                    message = "You are slightly annoyed. ";
+                    repetitions = 3;
+                    break;
+                case "moderate":
+                    message = "You are quite irritated! ";
+                    repetitions = 5;
+                    break;
+                case "severe":
+                    message = "You are absolutely furious! ";
+                    repetitions = 7;
+                    break;
+                default:
+                    message = "Please select an anger level. ";
+                    repetitions = 1;
+            }
+            let i = repetitions;
+            while (i <= repetitions) {
+                document.getElementById("messageArea").innerHTML += message;
+                i++;
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Initialize Three.js scene
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(200, 200);
+        document.body.appendChild(renderer.domElement);
+
+        camera.position.z = 5;
+
+        // Create multiple cubes with different colors
+        for (let i = 0; i < 10; i++) {
+            // Skip even numbers
+            if (i % 2 === 0) {
+                document.write(`<p>Skipping cube ${i} because it's an even number.</p>`);
+                continue; // The 'continue' statement skips the rest of the code in this iteration
+            }
+
+            const geometry = new THREE.BoxGeometry(1, 1, 1);
+            const color = new THREE.Color(`hsl(${i * 36}, 100%, 50%)`); // Generate different colors
+            const material = new THREE.MeshBasicMaterial({ color: color });
+            const cube = new THREE.Mesh(geometry, material);
+            cube.position.x = i * 2 - 9; // Position the cubes horizontally
+            scene.add(cube);
+
+            // Stop creating cubes after 5 iterations
+            if (i >= 5) {
+                break; // The 'break' statement stops the loop after 5 cubes are created
+            }
+        }
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            scene.children.forEach(cube => {
+                cube.rotation.x += 0.01;
+                cube.rotation.y += 0.01;
+            });
+            renderer.render(scene, camera);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
